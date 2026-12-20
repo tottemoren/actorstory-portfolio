@@ -1,0 +1,73 @@
+.MoreMenu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-sub);
+    cursor: pointer;
+}
+
+.MoreMenu-button svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.MoreMenu-button:hover,
+.MoreMenu-button[aria-expanded="true"] {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.MoreMenu-button:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* 画面に固定して出す（横にスクロールする一覧の中でも切れないように） */
+.MoreMenu {
+    position: fixed;
+    z-index: 20;
+    min-width: 140px;
+    padding: 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    background: var(--color-surface);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.MoreMenu-item {
+    display: block;
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.MoreMenu-item.is-danger {
+    color: var(--color-danger);
+}
+
+.MoreMenu-item:hover:not(:disabled),
+.MoreMenu-item:focus-visible {
+    background: var(--color-surface-2);
+    outline: none;
+}
+
+.MoreMenu-item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

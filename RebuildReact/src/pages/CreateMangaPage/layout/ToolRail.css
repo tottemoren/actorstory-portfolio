@@ -1,0 +1,78 @@
+/* 作業スペース（灰色の机）の上に置くので、普段は薄い白で目立たせず、使うときだけはっきり見せる */
+.ToolRail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 44px; /* CreateMangaPage.tsx の TOOL_RAIL_WIDTH と同じ */
+    padding: 8px 0;
+}
+
+.ToolRail-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-on-desk-sub);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ToolRail-button:hover:not(:disabled) {
+    background-color: var(--color-on-desk-hover);
+    color: var(--color-on-desk);
+}
+
+.ToolRail-button[aria-pressed="true"] {
+    background-color: var(--color-on-desk-hover);
+    color: var(--color-on-desk);
+    box-shadow: inset 0 0 0 1px var(--color-on-desk-sub);
+}
+
+.ToolRail-button:disabled {
+    color: var(--color-on-desk-disabled);
+    cursor: not-allowed;
+}
+
+.ToolRail-button:focus-visible {
+    outline: 2px solid var(--color-on-desk);
+    outline-offset: 1px;
+    color: var(--color-on-desk);
+}
+
+.ToolIcon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* マウスを乗せると、右に機能名を出す（title より早く出て、原稿の上に重なってもよい） */
+.ToolRail-button[data-tooltip]:hover::after,
+.ToolRail-button[data-tooltip]:focus-visible::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    z-index: 10;
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--color-text);
+    color: var(--color-on-desk);
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+}

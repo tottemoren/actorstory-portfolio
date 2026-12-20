@@ -1,0 +1,424 @@
+/* ストーリー画面：左に入力欄、右に自分のストーリー・アイデア帳の列 */
+.StoryCreatePage {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding-top: 8px;
+    box-sizing: border-box;
+    font-family: var(--font-ui);
+    text-align: left;
+}
+
+.StoryCreatePage-main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+}
+
+.StoryCreatePage-empty,
+.StoryReference-empty {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 14px;
+}
+
+.StoryCreatePage button:focus-visible,
+.StoryCreatePage select:focus-visible,
+.StoryCreatePage input[type="radio"]:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------- 左：入力欄 ---------- */
+
+.StoryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+}
+
+.StoryForm-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 4px 0 8px;
+    background-color: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.StoryForm-heading {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.StoryForm-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+}
+
+.StoryForm-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.StoryForm-field > label,
+.StoryForm-label {
+    flex-shrink: 0;
+    width: 9em;
+    padding: 9px 0 0;
+    white-space: nowrap;
+    color: var(--color-text-sub);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* fieldset の legend は横に並ばないので、浮かせて他の項目と同じ位置にする */
+.StoryForm-direction legend {
+    float: left;
+}
+
+.StoryForm-control {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.StoryForm-control > input[type="text"],
+.StoryForm-line input[type="text"],
+.StoryForm-field > textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.StoryForm-field > textarea {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.StoryForm-control > input[type="text"]:focus,
+.StoryForm-line input[type="text"]:focus,
+.StoryForm-field > textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.StoryForm input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.StoryForm-field-error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+.StoryForm-direction-options {
+    display: flex;
+    gap: 16px;
+    padding-top: 7px;
+}
+
+.StoryForm-direction-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.StoryForm-hint {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+/* セリフの台本。ストーリーの書き方（縦書き・横書き）に合わせて並べる */
+.StoryForm-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    height: 400px;
+    padding: 16px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg);
+    overflow-x: auto;
+    box-sizing: border-box;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+}
+
+.StoryForm-lines.is-horizontal {
+    height: auto;
+    min-height: 120px;
+    overflow-x: visible;
+    writing-mode: horizontal-tb;
+}
+
+.StoryForm-lines h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 15px;
+}
+
+.StoryForm-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    inline-size: 100%;
+}
+
+.StoryForm .StoryForm-line input[type="text"] {
+    inline-size: 9em;
+    flex-shrink: 0;
+}
+
+.StoryForm .StoryForm-line .StoryForm-line-text {
+    flex: 1;
+    inline-size: auto;
+    min-inline-size: 8em;
+}
+
+/* ---------- ボタン ---------- */
+
+.StoryForm-primary,
+.StoryForm-secondary,
+.StoryForm-line-delete {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.StoryForm-primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.StoryForm-primary:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+}
+
+.StoryForm-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.StoryForm-secondary {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.StoryForm-secondary:hover {
+    background-color: var(--color-surface-3);
+}
+
+/* 取り消せない操作なので、普段は赤い文字だけにして目立たせすぎない */
+.StoryForm-line-delete {
+    padding: 6px 10px;
+    background: transparent;
+    color: var(--color-danger);
+    font-weight: 400;
+}
+
+.StoryForm-line-delete:hover {
+    background-color: var(--color-danger-soft);
+}
+
+.StoryForm-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.StoryForm-dirty {
+    color: var(--color-text-sub);
+    font-size: 13px;
+}
+
+/* ---------- 右：ストーリー・アイデア帳の列 ---------- */
+
+.StoryReference {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 40%;
+    max-width: 440px;
+    flex-shrink: 0;
+    padding: 16px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.StoryReference-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-2);
+}
+
+.StoryReference-tab {
+    flex: 1;
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-sub);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.StoryReference-tab.is-active {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.StoryReference-hint {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+.StoryReference-filter {
+    padding: 6px 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.StoryReference-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.StoryReference-card {
+    position: relative;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg);
+}
+
+.StoryReference-card.is-selected {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.StoryReference-open {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 14px 44px 14px 16px;
+    border: none;
+    border-radius: var(--radius-card);
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.StoryReference-open:hover:not(:disabled) {
+    background-color: var(--color-accent-soft);
+}
+
+.StoryReference-open:disabled {
+    cursor: wait;
+}
+
+.StoryReference-more {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.StoryReference-title {
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.StoryReference-summary,
+.StoryReference-memo-text {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-text-body);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.StoryReference-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.StoryReference-genre {
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-2);
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+.StoryReference-memo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+}

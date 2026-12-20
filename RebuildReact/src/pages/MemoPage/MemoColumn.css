@@ -1,0 +1,191 @@
+/* アイデア帳の画面の、真ん中の欄1つ */
+.MemoColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    box-sizing: border-box;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+/* すでに開いているアイデア帳を開こうとしたときに、どの欄かを知らせる */
+.MemoColumn.is-flashing {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.MemoColumn-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.MemoColumn-title {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+.MemoColumn-direction {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-2);
+}
+
+.MemoColumn-direction-button {
+    padding: 4px 9px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.MemoColumn-direction-button.is-active {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.MemoColumn-close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-sub);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.MemoColumn-close:hover {
+    background-color: var(--color-surface-3);
+}
+
+.MemoColumn-text {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.MemoColumn-text.is-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+}
+
+.MemoColumn-title:focus,
+.MemoColumn-text:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.MemoColumn-foot {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.MemoColumn-status {
+    min-width: 0;
+    line-height: 1.4;
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+.MemoColumn-status.is-error {
+    color: var(--color-danger);
+}
+
+.MemoColumn-save {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.MemoColumn-save:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+}
+
+.MemoColumn-save:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+
+/* 一覧のカードを、この欄に落とそうとしているとき */
+.MemoColumn.is-over {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+}
+
+/* タイトルの下の「テーマ［… ▾］」 */
+.MemoColumn-theme {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-text-sub);
+}
+
+.MemoColumn-theme-select {
+    max-width: 100%;
+    min-width: 0;
+    padding: 4px 28px 4px 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%235F6368'/%3E%3C/svg%3E")
+        no-repeat right 11px center;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    appearance: none;
+    cursor: pointer;
+}
+
+.MemoColumn-theme-select:focus-visible {
+    outline: var(--focus-ring);
+}

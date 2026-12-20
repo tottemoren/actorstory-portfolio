@@ -1,0 +1,123 @@
+/* テーマを足す・直す窓の中身 */
+.MemoThemeDialog {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.MemoThemeDialog-hint,
+.MemoThemeDialog-empty {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-text-sub);
+}
+
+.MemoThemeDialog-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.MemoThemeDialog-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.MemoThemeDialog-name {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.MemoThemeDialog-count {
+    font-size: 11px;
+    color: var(--color-text-sub);
+}
+
+.MemoThemeDialog-rename,
+.MemoThemeDialog-add {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+}
+
+.MemoThemeDialog-input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.MemoThemeDialog-button {
+    flex: none;
+    padding: 5px 12px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.MemoThemeDialog-button:hover {
+    background: var(--color-surface-3);
+}
+
+.MemoThemeDialog-button.is-primary {
+    padding: 7px 16px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 13px;
+}
+
+.MemoThemeDialog-button.is-danger {
+    color: var(--color-danger);
+}
+
+.MemoThemeDialog-button.is-danger-strong {
+    background: var(--color-danger);
+    color: var(--color-on-accent);
+}
+
+.MemoThemeDialog-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.MemoThemeDialog-input:focus-visible,
+.MemoThemeDialog-button:focus-visible {
+    outline: var(--focus-ring);
+}
+
+/* 消す前の確認は、その行の下に出す */
+.MemoThemeDialog-confirm {
+    flex-basis: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    font-size: 13px;
+}
+
+.MemoThemeDialog-confirm p {
+    margin: 0 0 8px;
+}
+
+.MemoThemeDialog-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}

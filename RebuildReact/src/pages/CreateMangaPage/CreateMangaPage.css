@@ -1,0 +1,131 @@
+.CreateMangaPage-top {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+}
+
+/* 画面全体がスクロールする（MainLayout の scrollWholePage）。一番上の画面は原稿と素材の列で、見えている高さいっぱい。
+   白紙ボードは、その下に左のメニューの列も含めた横幅いっぱいで続く（MainLayout の belowContent） */
+.CreateMangaPage-body {
+    width: 100%;
+    height: 100%;
+}
+
+.CreateMangaPage-workspace {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.CreateMangaPage-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.CreateMangaPage-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* 白紙ボードは横幅いっぱい。横長は画面の高さいっぱい、縦長は中身に合わせて下へ伸びる */
+.CreateMangaPage-board {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: calc(100dvh - 32px);
+    min-height: 360px;
+}
+
+.CreateMangaPage-board > .BoardSection {
+    flex: 1;
+}
+
+.CreateMangaPage-board.is-portrait {
+    height: auto;
+    min-height: calc(100dvh - 32px);
+}
+
+.CreateMangaPage-notices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.CreateMangaPage-notices:empty {
+    display: none;
+}
+
+.CreateMangaPage-loading,
+.CreateMangaPage-none {
+    color: var(--color-text-sub);
+    font-size: 14px;
+}
+
+.CreateMangaPage-none {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 48px 16px;
+}
+
+/* 原稿の周りの作業スペース（灰色の机）。編集アイコンの列は机の左端に重ねて置き、見開きは机全体の真ん中に置く。
+   紙の左右には列より広い余白を取るので（SpreadCanvas の minSideSpace）、窓が狭くても列が原稿にかぶらない */
+.CreateMangaPage-desk {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--color-desk);
+}
+
+/* Konva の Stage はこの箱の大きさに合わせて縮む（紙の周りの余白は SpreadCanvas の倍率の計算で取る） */
+.SpreadCanvas.is-splitting {
+    cursor: crosshair;
+}
+
+.SpreadCanvas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* 原稿の下の行：見開き一覧と、区切るモードの欄（紙にかぶらないよう、机の外に置く） */
+.CreateMangaPage-under {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.CreateMangaPage-under > .SpreadList {
+    flex: 1;
+    min-width: 0;
+}
+
+/* キャンバスと、吹き出しの文字の入力欄を重ねる箱（入力欄の位置は、この箱の左上から） */
+.SpreadCanvas-stage {
+    position: relative;
+}
+
+/* 貼るモードの帯（PasteBar）が、原稿の下の見開き一覧にかぶらないよう、その間だけ下に余白を取る */
+.CreateMangaPage-body.is-pasting {
+    padding-bottom: 96px;
+    box-sizing: border-box;
+}

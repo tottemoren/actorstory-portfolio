@@ -1,0 +1,18 @@
+
+.right-menu {
+    flex-shrink: 0;
+    width: 316px;
+    padding: 8px 16px 16px 0;
+    background-color: var(--color-bg);
+    overflow-y: auto;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 0;
+}
+
+.right-menu img {
+    width: 100%;
+    margin-bottom: 12px;
+    display: block;
+    border-radius: var(--radius-card);
+}

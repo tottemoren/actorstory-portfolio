@@ -1,0 +1,107 @@
+.left-menu {
+    flex-shrink: 0;
+    width: 232px;
+    padding: 12px;
+    background-color: var(--color-bg);
+    box-sizing: border-box;
+}
+
+.left-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.left-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.left-menu-item.kind-manga {
+    color: var(--color-kind-manga);
+}
+
+.left-menu-item.kind-illustration {
+    color: var(--color-kind-illustration);
+}
+
+.left-menu-item.kind-board {
+    color: var(--color-kind-board);
+}
+
+.left-menu-item.kind-story {
+    color: var(--color-kind-story);
+}
+
+.left-menu-item.kind-memo {
+    color: var(--color-kind-memo);
+}
+
+.left-menu-item:hover {
+    background-color: var(--color-surface-2);
+}
+
+.left-menu-item:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.left-menu-item.is-active {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.left-menu-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--color-text-sub);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.left-menu-item.is-active .left-menu-icon {
+    stroke: var(--color-accent);
+}
+
+/* ======================================
+   閉じたときの細い形（アイコンだけ）
+====================================== */
+
+.left-menu.is-rail {
+    width: 68px;
+    padding: 12px 8px;
+}
+
+.left-menu.is-rail .left-menu-item {
+    position: relative;
+    justify-content: center;
+    padding: 0;
+}
+
+/* 名前は見せないが、読み上げソフトには読ませる */
+.left-menu.is-rail .left-menu-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

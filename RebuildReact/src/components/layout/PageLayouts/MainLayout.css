@@ -1,0 +1,164 @@
+
+.app-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-bg);
+  overflow: hidden;
+
+}
+
+.app-canvas {
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.home-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 画面全体をスクロールする画面（scrollWholePage。漫画作成画面）：ヘッダー・左のメニュー・中身が一緒に流れる */
+.app-wrapper.is-page-scroll {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.app-wrapper.is-page-scroll .app-canvas,
+.app-wrapper.is-page-scroll .home-page {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+
+/* 一番上の画面（ヘッダー・左のメニュー・本文）は、見えている高さいっぱい */
+.page-first-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* 一番上の画面の下に、左のメニューの列も含めた横幅いっぱいで続く場所 */
+.page-below {
+  padding: 0 16px 16px;
+  box-sizing: border-box;
+}
+
+/* =======================================
+   TOP
+======================================= */
+
+
+
+
+
+
+
+
+
+
+
+/* =======================================
+   MAIN CONTAINER
+======================================= */
+
+.container {
+    display: flex;
+    width: 100%;
+    background-color: var(--color-bg);
+    box-sizing: border-box;
+
+    flex: 1;
+    min-height: 0;
+}
+
+/* =======================================
+   LEFT MENU
+======================================= */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =======================================
+   CENTER
+======================================= */
+
+/* 左メニューと広告枠は固定幅なので、残りの幅をすべて使う（広告枠が無い画面は右端まで広がる） */
+.main-contents {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 8px 16px 16px;
+    background-color: var(--color-bg);
+    box-sizing: border-box;
+}
+
+/* =======================================
+   RIGHT MENU
+======================================= */
+
+
+
+
+
+
+
+
+
+
+/* =======================================
+   RESPONSIVE
+======================================= */
+
+@media screen and (max-width: 900px) {
+
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-menu,
+    .main-contents,
+    .right-menu {
+        width: 100%;
+    }
+
+    .page-first-screen {
+        height: auto;
+    }
+
+    /* 縦に積む幅では、細い形は上に細長い列が残るだけなので隠す */
+    .left-menu.is-rail {
+        display: none;
+    }
+
+    .HomePagetop {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .LogomarkSpace,
+    .space0,
+    .space {
+        width: 100%;
+    }
+}

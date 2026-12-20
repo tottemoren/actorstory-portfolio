@@ -1,0 +1,146 @@
+.EditorHeader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 1;
+    width: 440px;
+    min-width: 360px;
+    height: 100%;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    text-align: left;
+}
+
+.EditorHeader-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.EditorHeader-title {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 6px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.EditorHeader-title:hover,
+.EditorHeader-title:focus {
+    border-color: var(--color-line-strong);
+    background: var(--color-bg);
+}
+
+/* ストーリーが増えても段を増やさない（ヘッダーの高さを変えないため）。収まらない分は横にスクロールする */
+.EditorHeader-stories {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ボタンを文字の並びに置かない（下に隙間ができ、段が高くなるため） */
+.EditorHeader-stories > li {
+    display: flex;
+}
+
+.EditorHeader-story {
+    max-width: 200px;
+    overflow: hidden;
+    padding: 2px 10px;
+    border: none;
+    flex-shrink: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 12px;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.EditorHeader-story:hover {
+    background-color: var(--color-surface-3);
+}
+
+.EditorHeader-save {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.EditorHeader-unsaved {
+    flex-shrink: 0;
+    color: var(--color-text-sub);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.EditorHeader-save-button {
+    height: 28px;
+    padding: 0 18px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.EditorHeader-save-button:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+}
+
+.EditorHeader-save-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 保存より目立たせない（保存がいちばん大事な操作のため） */
+.EditorHeader-export-button {
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.EditorHeader-export-button:hover:not(:disabled) {
+    background: var(--color-surface-2);
+}
+
+.EditorHeader-export-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.EditorHeader button:focus-visible,
+.EditorHeader-title:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}

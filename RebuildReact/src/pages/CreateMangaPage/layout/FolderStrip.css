@@ -1,0 +1,112 @@
+.FolderStrip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* フォルダが増えたら横にスクロールする */
+.FolderStrip {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 2px 4px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+/* ボタンを文字の並びに置かないようにする（下に文字の下がり分の隙間ができ、ヘッダーからはみ出すため） */
+.FolderStrip > li {
+    display: flex;
+}
+
+.FolderStrip-item {
+    display: grid;
+    /* ヘッダーの高さ（theme.css の --header-height）に収まる大きさ */
+    grid-template-rows: 48px 16px;
+    gap: 2px;
+    width: 80px;
+    padding: 3px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.FolderStrip-item:hover {
+    background-color: var(--color-surface-2);
+}
+
+.FolderStrip-item.is-active {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+
+.FolderStrip-cover {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background-color: var(--color-bg);
+}
+
+.FolderStrip-item.is-active .FolderStrip-cover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.FolderStrip-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.FolderStrip-cover-icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--color-text-sub);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+.FolderStrip-name {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.FolderStrip-item.is-active .FolderStrip-name {
+    font-weight: 700;
+}
+
+/* フォルダが無いときは、空の帯が場所を取らないようにし、案内を横に広げる */
+.FolderStrip:empty {
+    display: none;
+}
+
+.FolderStrip-empty {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 13px;
+}
+
+.FolderStrip-item:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}

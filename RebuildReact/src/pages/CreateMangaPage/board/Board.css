@@ -1,0 +1,429 @@
+/* 原稿の下の白紙ボード。横長は高さが原稿の場所と同じで、中で横にスクロールする。縦長は中身に合わせて下へ伸び、ページごとスクロールする（CreateMangaPage.css の .CreateMangaPage-board） */
+.BoardSection {
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    padding: 12px;
+    border: 2px dashed var(--color-line-strong);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+}
+
+.BoardSection-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.BoardSection-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.BoardSection-shared {
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+/* 向きの切り替え */
+.BoardOrientationSwitch {
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+}
+
+.BoardOrientationSwitch-option {
+    padding: 4px 12px;
+    border: none;
+    background-color: var(--color-bg);
+    color: var(--color-text-sub);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.BoardOrientationSwitch-option + .BoardOrientationSwitch-option {
+    border-left: 1px solid var(--color-line);
+}
+
+.BoardOrientationSwitch-option.is-active {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.BoardOrientationSwitch-option:disabled {
+    cursor: default;
+}
+
+/* 名前と構想 */
+.BoardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.BoardInfo-title,
+.BoardInfo-concept {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.BoardInfo-title {
+    padding: 2px 6px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.BoardInfo-concept {
+    padding: 6px 8px;
+    border-color: var(--color-line);
+    background-color: var(--color-bg);
+    color: var(--color-text-body);
+    font-size: 13px;
+    resize: vertical;
+}
+
+.BoardInfo-title:hover,
+.BoardInfo-title:focus {
+    border-color: var(--color-line-strong);
+    background-color: var(--color-bg);
+}
+
+.BoardInfo-title:focus-visible,
+.BoardInfo-concept:focus-visible {
+    outline: var(--focus-ring);
+}
+
+/* 足す物を選ぶ窓 */
+.BoardAddDialog-list {
+    text-align: left;
+}
+
+.BoardAddDialog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 50vh;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.BoardAddDialog-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+}
+
+.BoardAddDialog-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.BoardAddDialog-added {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    font-size: 12px;
+}
+
+.BoardAddDialog-empty {
+    color: var(--color-text-sub);
+}
+
+/* 流れ（中央）と、アイデア帳の枠（両側）。行ごとに［A の枠・中央・B の枠］を並べる */
+.BoardSection-scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+.BoardFlow {
+    display: grid;
+    gap: 6px 10px;
+}
+
+/* 縦長：左の枠・流れ・右の枠の3列。上から下へ流れ、中は横書き */
+.BoardSection.is-portrait .BoardFlow {
+    grid-template-columns: 190px minmax(0, 1fr) 190px;
+}
+
+/* 横長：上の枠・流れ・下の枠の3段。右から左へ流れ、中は縦書き。最初は右端（流れの始まり）を見せる */
+.BoardSection.is-landscape .BoardSection-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    direction: rtl;
+}
+
+.BoardSection.is-landscape .BoardFlow {
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    grid-template-rows: 170px minmax(0, 1fr) 170px;
+    gap: 10px 6px;
+    width: max-content;
+    height: 100%;
+    padding-bottom: 4px;
+}
+
+.BoardSection.is-landscape .BoardFlow > * {
+    direction: ltr;
+    writing-mode: vertical-rl;
+}
+
+/* 「…」のメニューは、横長のボードの中でも横書きで出す */
+.BoardSection.is-landscape .MoreMenu {
+    writing-mode: horizontal-tb;
+}
+
+.BoardFlow-center {
+    min-width: 0;
+    min-height: 0;
+    color: var(--color-text-body);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ストーリーの題の帯。前のストーリーとの間を空ける */
+.BoardFlow-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface-2);
+    transition: box-shadow 0.2s;
+}
+
+.BoardSection.is-portrait .BoardFlow-center.is-title:has(.BoardFlow-title:not(.is-first)) {
+    margin-top: 14px;
+}
+
+.BoardSection.is-landscape .BoardFlow-center.is-title:has(.BoardFlow-title:not(.is-first)) {
+    margin-right: 14px;
+}
+
+.BoardFlow-title.is-highlighted {
+    box-shadow: 0 0 0 3px var(--color-accent);
+}
+
+.BoardFlow-titleText {
+    min-width: 0;
+}
+
+.BoardFlow-kind,
+.BoardMemoCard-kind {
+    font-size: 11px;
+}
+
+.BoardFlow-kind {
+    color: var(--color-kind-story);
+}
+
+.BoardMemoCard-kind {
+    color: var(--color-kind-memo);
+}
+
+.BoardFlow-storyTitle {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.BoardFlow-summary,
+.BoardFlow-line {
+    margin: 0;
+    padding: 2px 8px;
+    white-space: pre-wrap;
+}
+
+.BoardFlow-summary.is-empty {
+    color: var(--color-text-sub);
+}
+
+.BoardFlow-label {
+    display: block;
+    color: var(--color-text-sub);
+    font-size: 11px;
+}
+
+.BoardFlow-line {
+    display: flex;
+    gap: 8px;
+    border-left: 3px solid var(--color-line);
+}
+
+.BoardSection.is-landscape .BoardFlow-line {
+    border-top: 3px solid var(--color-line);
+    border-left: none;
+}
+
+.BoardFlow-talker {
+    flex: 0 0 auto;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+}
+
+.BoardFlow-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.BoardFlow-connect {
+    width: 100%;
+    height: 100%;
+    min-height: 40px;
+    border: 2px dashed var(--color-line-strong);
+    border-radius: var(--radius-card);
+    background: transparent;
+    color: var(--color-text-sub);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* アイデア帳の枠 */
+.BoardFrame {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.BoardFrame.is-empty {
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 4px;
+    border: 1.5px dashed var(--color-line);
+    border-radius: var(--radius-card);
+    background: transparent;
+    color: var(--color-text-sub);
+    font: inherit;
+    font-size: 12px;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.BoardSection.is-landscape .BoardFrame.is-empty {
+    min-width: 40px;
+    min-height: 0;
+}
+
+.BoardFlow-connect:hover:not(:disabled),
+.BoardFrame.is-empty:hover:not(:disabled) {
+    background-color: var(--color-surface-2);
+    opacity: 1;
+}
+
+.BoardFlow-connect:disabled,
+.BoardFrame.is-empty:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+/* 置いたアイデア帳。長いときはカードの中でスクロールする */
+.BoardMemoCard {
+    min-width: 0;
+    padding: 6px 8px;
+    overflow: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.BoardSection.is-portrait .BoardMemoCard {
+    max-height: 200px;
+}
+
+.BoardSection.is-landscape .BoardMemoCard {
+    max-width: 240px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.BoardMemoCard-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.BoardMemoCard-heading {
+    min-width: 0;
+}
+
+.BoardMemoCard-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.BoardMemoCard-content {
+    margin: 4px 0 0;
+    color: var(--color-text-body);
+    white-space: pre-wrap;
+}
+
+/* セリフの行は、押すと行ごと吹き出しに使う文として選ぶ（人物名は入れない） */
+.BoardFlow-line.is-pickable {
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.BoardFlow-line.is-pickable:hover {
+    background-color: var(--color-surface-2);
+}
+
+.BoardFlow-line.is-pickable:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 1px;
+}
+
+.BoardFlow-line.is-picked,
+.BoardFlow-line.is-picked:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* 文字をなぞって選んだときに、そのそばに出す「吹き出しに使う」ボタン */
+.BoardSelectionButton {
+    position: fixed;
+    z-index: 40;
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 13px;
+    writing-mode: horizontal-tb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.BoardSelectionButton:hover {
+    background-color: var(--color-accent-hover);
+}

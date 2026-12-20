@@ -1,0 +1,77 @@
+/* 右クリックした場所にある物の一覧。キャンバスの上に重ねる */
+.ItemPickMenu {
+    position: absolute;
+    z-index: 2;
+    min-width: 180px;
+    max-width: 260px;
+    padding: 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    background: var(--color-surface);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    text-align: left;
+}
+
+.ItemPickMenu-title {
+    margin: 2px 8px 6px;
+    color: var(--color-text-sub);
+    font-size: 11px;
+}
+
+.ItemPickMenu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.ItemPickMenu-item:hover,
+.ItemPickMenu-item:focus-visible {
+    background: var(--color-surface-2);
+    outline: none;
+}
+
+/* 種類の目印：画像は小さな絵、コマ枠は四角の線、吹き出しは楕円 */
+.ItemPickMenu-mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: var(--color-surface-2);
+}
+
+.ItemPickMenu-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ItemPickMenu-mark.is-frame {
+    border: 2px solid #111111;
+    border-radius: 0;
+    background: #FFFFFF;
+}
+
+.ItemPickMenu-mark.is-balloon {
+    border: 2px solid #111111;
+    border-radius: 50%;
+    background: #FFFFFF;
+}

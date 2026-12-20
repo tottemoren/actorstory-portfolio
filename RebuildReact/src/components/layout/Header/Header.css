@@ -1,0 +1,293 @@
+.HomePagetop {
+    display: flex;
+    flex-shrink: 0;
+    width: 100%;
+    /* 全画面で同じ高さ（theme.css の --header-height）。どの画面の中身もこの高さに収まるように作る。
+       ただし、文字を大きくする設定や、スクロールバーが常に出る環境で中身があふれたときは、下の本文に重ならないよう広がる */
+    min-height: var(--header-height);
+    padding: 8px 16px 8px 0;
+    box-sizing: border-box;
+    background-color: var(--color-bg);
+    gap: 16px;
+    align-items: center;
+}
+
+/* 左メニューと同じ幅にして、ロゴとメニューの左端をそろえる */
+.LogomarkSpace {
+    flex-shrink: 0;
+    width: 232px;
+    height: 100%;
+    padding-left: 12px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.menu-toggle-button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.menu-toggle-button:hover {
+    background: var(--color-surface-2);
+}
+
+.Logomark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.Logomark:hover {
+    background: var(--color-surface-2);
+}
+
+.header-center {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 2段目の無い画面でも、検索窓をホームと同じ高さ（上の段）に置き、画面を移ってもずれないようにする */
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.header-center-main {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-center-secondary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.header-center h1,
+.header-center h3,
+.header-center p {
+    margin: 0;
+    padding: 0;
+}
+
+.header-center-simple {
+    width: 90%;
+    height: 100%;
+}
+
+.space {
+    flex-shrink: 0;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.header-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ======================================
+   検索バー
+====================================== */
+
+.search-input {
+    width: 100%;
+    max-width: 536px;
+    height: 40px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-line-strong);
+    border-right: none;
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--color-text-sub);
+}
+
+.search-input:focus {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.search-button {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 40px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: var(--color-surface-3);
+}
+
+/* ======================================
+   右側：設定・アイコン・ログアウト
+====================================== */
+
+.header-text-button,
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    flex-shrink: 0;
+    padding: 0 16px;
+
+    border: none;
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background 0.12s ease;
+}
+
+.header-text-button {
+    padding: 0 12px;
+    background: transparent;
+}
+
+.header-text-button:hover {
+    background: var(--color-surface-2);
+}
+
+.logout-button {
+    background: var(--color-surface-2);
+}
+
+.logout-button:hover {
+    background: var(--color-surface-3);
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.profile-button {
+    padding: 0;
+    overflow: hidden;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.profile-button:hover {
+    background: var(--color-accent-hover);
+}
+
+.profile-button:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+.profile-initial {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.HomePagetop button:focus-visible,
+.search-input:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* ======================================
+   Headerの2段目に置く、切り替えボタン共通スタイル
+   （HomePage・StoryCreatePageなど、複数画面で使い回す）
+====================================== */
+
+.header-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.header-toggle-button {
+    height: 32px;
+    padding: 0 16px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.header-toggle-button:hover {
+    background: var(--color-surface-3);
+}
+
+/* 選択中は藍の塗り（左メニューの現在地と同じ色で「選択中＝藍」にそろえる） */
+.header-toggle-button.active {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.header-toggle-button.active:hover {
+    background: var(--color-accent-hover);
+}

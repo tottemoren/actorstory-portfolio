@@ -1,0 +1,40 @@
+.AppLogo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+}
+
+.AppLogo-mark {
+    width: 26px;
+    height: 26px;
+}
+
+.AppLogo-mark rect {
+    fill: var(--color-accent);
+}
+
+.AppLogo-mark path {
+    fill: var(--color-on-accent);
+}
+
+.AppLogo-word {
+    font-family: var(--font-logo);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.AppLogo--large {
+    gap: 12px;
+}
+
+.AppLogo--large .AppLogo-mark {
+    width: 44px;
+    height: 44px;
+}
+
+.AppLogo--large .AppLogo-word {
+    font-size: 36px;
+}

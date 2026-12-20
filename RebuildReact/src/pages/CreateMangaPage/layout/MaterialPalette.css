@@ -1,0 +1,149 @@
+.MaterialPalette {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    overflow-y: auto;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.MaterialPalette-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.MaterialPalette-actions button {
+    height: 30px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.MaterialPalette-actions button:hover:not(:disabled) {
+    background: var(--color-surface-3);
+}
+
+.MaterialPalette-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.MaterialPalette-hint {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+.MaterialPalette-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.MaterialPalette-title {
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.MaterialPalette-count {
+    flex-shrink: 0;
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+.MaterialPalette-empty {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.MaterialPalette-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.MaterialPalette-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    cursor: grab;
+}
+
+.MaterialPalette-image:hover {
+    border-color: var(--color-line-strong);
+}
+
+.MaterialPalette-search {
+    width: 100%;
+    padding: 7px 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.MaterialPalette-search:focus-visible {
+    outline: var(--focus-ring);
+}
+
+.MaterialPalette-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.MaterialPalette-name {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.MaterialPalette-folder {
+    overflow: hidden;
+    color: var(--color-text-sub);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.MaterialPalette-more {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--color-bg);
+    border-radius: var(--radius-pill);
+}

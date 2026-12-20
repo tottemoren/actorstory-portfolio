@@ -1,0 +1,97 @@
+/* アイデア帳の画面：真ん中に開いている欄（3つまで）、右に自分のアイデア帳の一覧 */
+.MemoPage {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding-top: 8px;
+    box-sizing: border-box;
+    font-family: var(--font-ui);
+    text-align: left;
+}
+
+.MemoPage button:focus-visible,
+.MemoPage input:focus-visible,
+.MemoPage textarea:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.MemoPage-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.MemoPage-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0 0;
+}
+
+.MemoPage-heading {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 20px;
+}
+
+.MemoPage-limit {
+    color: var(--color-text-sub);
+    font-size: 12px;
+}
+
+.MemoPage-columns {
+    display: grid;
+    flex: 1;
+    /* 画面が狭くなって、開いている欄が2段になったときも、書ける高さを残す */
+    grid-auto-rows: minmax(420px, 1fr);
+    gap: 12px;
+    padding-bottom: 16px;
+}
+
+/* 空いている所：新しく作るボタンと、ドラッグで落とせる場所 */
+.MemoPage-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 2px dashed var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    padding: 16px;
+    text-align: center;
+}
+
+.MemoPage-empty.is-over {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+}
+
+.MemoPage-new {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.MemoPage-new:hover {
+    background-color: var(--color-surface-3);
+}
+
+.MemoPage-drop-hint {
+    margin: 0;
+    color: var(--color-text-sub);
+    font-size: 13px;
+}

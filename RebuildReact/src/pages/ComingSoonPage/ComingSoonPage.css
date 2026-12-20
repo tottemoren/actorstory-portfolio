@@ -1,0 +1,11 @@
+.coming-soon-page {
+    padding: 24px;
+    color: var(--color-text-sub);
+    text-align: left;
+}
+
+.coming-soon-page-title {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: 20px;
+}

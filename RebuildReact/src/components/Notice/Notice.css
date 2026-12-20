@@ -1,0 +1,46 @@
+.Notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-card);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.Notice-error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.Notice-info {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+.Notice-text {
+  flex: 1;
+}
+
+.Notice-action,
+.Notice-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.Notice-action {
+  text-decoration: underline;
+}
+
+.Notice-close {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.Notice-action:focus-visible,
+.Notice-close:focus-visible {
+  outline: var(--focus-ring);
+}

@@ -1,0 +1,474 @@
+.home-page-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 8px 0;
+    gap: 12px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-align: left;
+    container: home-cards / inline-size;
+}
+
+.home-page-card-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    /* 細かいマス目に、大きさの違うカードを隙間なく詰める（だいたい新しい順のまま、空いた所に後ろのカードが入る） */
+    grid-auto-rows: 28px;
+    grid-auto-flow: dense;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.home-page-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 14px 16px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-sizing: border-box;
+}
+
+.home-page-card-small { grid-row: span 5; }
+.home-page-card-medium { grid-row: span 8; }
+/* 大きいカードは2列の横長にする（デザイン案 A1）。1列しか入らない幅（2×240px＋隙間12px 未満）では、縦に長くする */
+.home-page-card-large { grid-row: span 8; grid-column: span 2; }
+
+@container home-cards (max-width: 491px) {
+    .home-page-card-large { grid-row: span 11; grid-column: auto; }
+}
+
+.home-page-card:hover {
+    border-color: var(--color-line-strong);
+}
+
+/* 見た目はただの見出し。キーボードと読み上げで開くためにボタンにしている */
+.home-page-card-title {
+    flex: none;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-page-card-foot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-top: 8px;
+}
+
+.home-page-card-updated {
+    flex: none;
+    font-size: 12px;
+    color: var(--color-text-sub);
+}
+
+/* アイデア帳のテーマなどの名札（カードと詳しく見る画面で同じ形） */
+.home-label {
+    min-width: 0;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-2);
+    color: var(--color-text-sub);
+    font-size: 11px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 入りきらない文は、下を薄くして省く */
+.home-page-card-preview {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--color-text-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 2em), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 2em), transparent);
+}
+
+.home-page-empty {
+    grid-column: 1 / -1;
+    grid-row: span 3;
+    color: var(--color-text-sub);
+    font-size: 14px;
+    padding: 24px 0;
+    text-align: center;
+}
+
+.home-page-count {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-sub);
+}
+
+
+.home-page-card-title:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* 詳しく見る画面（中央の枠を切り替える） */
+.home-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 880px;
+    padding-bottom: 32px;
+}
+
+.home-detail-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-detail-back,
+.home-detail-edit {
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.home-detail-back {
+    border: 0;
+    background: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.home-detail-back:hover {
+    background: var(--color-surface-3);
+}
+
+.home-detail-edit {
+    margin-left: auto;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.home-detail-edit:hover {
+    background: var(--color-accent-hover);
+}
+
+.home-detail-title {
+    margin: 8px 0 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.home-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-detail-updated {
+    font-size: 12px;
+    color: var(--color-text-sub);
+}
+
+.home-detail-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--color-text-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 縦書きは右から左へ読む。高さを決め、はみ出す分は横にスクロールする */
+.home-detail-text-vertical {
+    writing-mode: vertical-rl;
+    height: min(60vh, 560px);
+    max-width: 100%;
+    overflow-x: auto;
+    letter-spacing: 0.05em;
+    padding: 16px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-sizing: border-box;
+}
+
+.home-detail-text-horizontal {
+    padding: 16px 20px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+}
+
+.home-detail-story,
+.home-detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-detail-story {
+    gap: 20px;
+}
+
+.home-detail-heading {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-sub);
+}
+
+.home-detail-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-detail-genre {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    font-size: 13px;
+    color: var(--color-text);
+}
+
+.home-detail-lines {
+    list-style: none;
+    margin: 0;
+}
+
+.home-detail-line {
+    display: flex;
+    gap: 1em;
+}
+
+.home-detail-talker {
+    flex: none;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.home-detail-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-sub);
+}
+
+/* ======================================
+   作るものの種類の色（ホームの整理 ⑤。theme.css の --color-kind-*）
+   home-kind-◯◯ を付けた所の中で、--kind・--kind-soft がその種類の色になる
+====================================== */
+
+.home-kind-manga { --kind: var(--color-kind-manga); --kind-soft: var(--color-kind-manga-soft); }
+.home-kind-illustration { --kind: var(--color-kind-illustration); --kind-soft: var(--color-kind-illustration-soft); }
+.home-kind-board { --kind: var(--color-kind-board); --kind-soft: var(--color-kind-board-soft); }
+.home-kind-story { --kind: var(--color-kind-story); --kind-soft: var(--color-kind-story-soft); }
+.home-kind-memo { --kind: var(--color-kind-memo); --kind-soft: var(--color-kind-memo-soft); }
+
+/* カードの上の帯 */
+.home-page-card[class*="home-kind-"] {
+    border-top: 5px solid var(--kind);
+}
+
+/* 種類の名札（カードと詳しく見る画面で同じ形） */
+.home-kind-label {
+    flex: none;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--kind-soft);
+    color: var(--kind);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* 漫画のサムネイル・イラストのアイコンの絵の置き場所 */
+.home-card-visual {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--color-surface-2);
+}
+
+.home-card-visual .SpreadThumbnail {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.home-card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 詳しく見る画面：漫画の見開き・イラストの素材 */
+.home-detail-spreads,
+.home-detail-materials {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-detail-spreads {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.home-detail-spread .SpreadThumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.home-detail-materials {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.home-detail-material {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-surface-2);
+}
+
+.home-detail-material img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.home-page-no-kind {
+    margin: 48px 0 0;
+    text-align: center;
+    font-size: 15px;
+    color: var(--color-text-sub);
+}
+
+/* ======================================
+   ヘッダーの2段目：表示する種類の切り替え
+   選んだボタンは種類の色で塗る。選んでいないボタンは灰色の地に、種類の色の点を付ける
+====================================== */
+
+/* ヘッダーの真ん中の幅に収まらないときは、横にスクロールする（折り返すとヘッダーが高くなるため。スクロールバーは出さない） */
+.home-kind-toggles {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* スクロールの枠は上下も切り取るので、キーボードで選んだときの外枠（2px 外側に 2px）が入る余白を取る。
+       外側は同じだけ詰めて、ヘッダーの高さは変えない */
+    padding: 4px;
+    margin: -4px 0;
+}
+
+.home-kind-toggles::-webkit-scrollbar {
+    display: none;
+}
+
+.home-kind-toggle,
+.home-kind-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.12s ease, filter 0.12s ease;
+}
+
+.home-kind-all {
+    border: 1.5px solid var(--color-line-strong);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.home-kind-all:hover {
+    background: var(--color-surface-2);
+}
+
+.home-kind-toggle {
+    border: none;
+    background: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.home-kind-toggle:hover {
+    background: var(--color-surface-3);
+}
+
+.home-kind-toggle.is-selected {
+    background: var(--kind);
+    color: var(--color-on-accent);
+}
+
+.home-kind-toggle.is-selected:hover {
+    filter: brightness(0.9);
+}
+
+/* 狭い画面では、ボタンの間と余白を詰めて、なるべくスクロールせずに収める */
+@media screen and (max-width: 1100px) {
+    .home-kind-toggles {
+        gap: 4px;
+    }
+
+    .home-kind-toggle,
+    .home-kind-all {
+        padding: 0 10px;
+    }
+}
+
+.home-kind-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--kind);
+}
