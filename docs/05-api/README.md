@@ -48,7 +48,6 @@ APIグループは02-screen-designの画面、04-databaseのテーブルとお�
 - トークンの有効期限は24時間、リフレッシュトークンは作らない（[auth.md 備考](specifications/auth.md)参照。2026-12-16 に「未確定」から直した）。
 - ジャンルは、初期データを入れない。利用者が入力した名前を、その場で `genres` に足す（表記ゆれはまとめる。2026-11-30 に決め、2026-12-09 に作った。[stories.md](specifications/stories.md)参照）。
 - フォルダを消すと、中の素材も一緒に消す（2026-12-01 に利用者と決めた。[materials.md](specifications/materials.md)参照）。
-- `folder_shares`（フォルダ共有）に対応するAPIは作らない（v1 の範囲外。表も今の DB には無い）。
 - 見本データ（REQ-010）は、専用の API を持たない。登録（`POST /api/auth/register`）の後に、サーバーの中で入れる（[auth.md](specifications/auth.md)）。
 - 設定画面・アカウント情報編集画面に対応するAPIは、画面が段階5のため本ドキュメントには含めていない（プロフィール画像の変更だけは `POST /api/users/me/profile-image` がある）。
 

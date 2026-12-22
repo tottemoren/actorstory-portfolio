@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { apiFetch, clearAuthToken, setAuthToken, takeLoginMessage } from "../../utils/api";
 import { messageFor } from "../../utils/messages";
 import AppLogo from "../../components/layout/AppLogo/AppLogo";
+import { endGuestMode, startGuestMode } from "../../guest/guestMode";
 
 function LoginPage() {
 
@@ -61,6 +62,9 @@ function LoginPage() {
         JSON.stringify(user)
       );
 
+      // お試しの途中でログインしたら、お試しを終える（以後はサーバーに保存する）
+      endGuestMode();
+
       navigate("/home");
 
     } else {
@@ -68,6 +72,12 @@ function LoginPage() {
       // 何度も失敗して止められているとき（429）は、待てばよいことを伝える（設計ルール A5）
       setError(messageFor(response.status === 429 ? "TOO_MANY_ATTEMPTS" : "LOGIN_FAILED"));
     }
+  };
+
+  // 登録せずに試す（src/guest）。サーバーを呼ばず、ブラウザの中の見本で全画面を触れる
+  const tryWithoutAccount = (): void => {
+    startGuestMode();
+    navigate("/home");
   };
 
   return (
@@ -116,6 +126,18 @@ function LoginPage() {
           onClick={() => navigate("/register")}
         >
           新規登録
+        </button>
+
+        <div className="divider"></div>
+
+        <p className="guest-hint">{messageFor("GUEST_START_HINT")}</p>
+
+        <button
+          type="button"
+          className="guest-start-button"
+          onClick={tryWithoutAccount}
+        >
+          {messageFor("GUEST_START")}
         </button>
 
       </div>

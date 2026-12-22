@@ -1,9 +1,11 @@
 import "./MainLayout.css";
 
+import GuestBanner from "../GuestBanner/GuestBanner";
 import Header from "../Header/Header";
 import LeftMenu from "../LeftMenu/LeftMenu";
 import Advertisement from "../RightMenu/Advertisement";
 import useRememberedOpen from "../../../hooks/useRememberedOpen";
+import { isGuestMode } from "../../../guest/guestMode";
 
 type Props = {
   children: React.ReactNode;
@@ -31,6 +33,8 @@ function MainLayout({
   // 右の枠が無い画面では、ヘッダーの開け閉めのボタンも出さない（onToggleRightPanel を渡さない）
   const firstScreen = (
     <>
+      {isGuestMode() && <GuestBanner />}
+
       {/* TOP */}
       <Header
         centerContent={headerContent}

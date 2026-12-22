@@ -229,7 +229,6 @@ S3への直接アップロード完了後、素材のメタデータを登録す
 - 素材は、フォルダとは別に自分の持ち主を持つ（設計ルール B4・E1）
 
 - アップロードは「①`/api/materials/upload-url`で署名付きURLを取得 → ②ブラウザからS3へ直接PUT → ③`/api/materials`で完了通知」という3ステップ構成（presigned URL方式）。バックエンド（ECS）を経由せず大容量ファイルでもサーバー負荷を抑えられる（[system-design.md 3章](../../03-system-design/system-design.md#3-イラスト素材のアップロード保存設計)参照）。
-- `folder_shares`（フォルダ共有）に対応するAPIは作らない（v1 の範囲外。表も今の DB には無い。04-database README参照）。
 - `visibility`は常に`"PRIVATE"`で登録・返却する。v1では値を選択するUI・公開範囲を変更するAPIは提供しない。
 
 ---

@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Header from './Header'
+import { endGuestMode, isGuestMode, startGuestMode } from '../../../guest/guestMode'
 
 function renderWithUser(user: object, isMenuOpen = true, onToggleMenu = () => {}) {
   localStorage.setItem('loginUser', JSON.stringify(user))
@@ -70,5 +71,19 @@ describe('Header', () => {
     fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 })
     expect(alert).toHaveBeenCalledTimes(1)
     alert.mockRestore()
+  })
+
+  test('お試し中は、プロフィール画像を変えられず、ログアウトの代わりに「お試しを終える」を出す', async () => {
+    startGuestMode()
+    render(
+      <MemoryRouter>
+        <Header isMenuOpen onToggleMenu={() => {}} />
+      </MemoryRouter>
+    )
+
+    expect(screen.getByTitle('お試し中は使えません。登録すると使えます。')).toBeDisabled()
+    await userEvent.setup().click(screen.getByRole('button', { name: 'お試しを終える' }))
+    expect(isGuestMode()).toBe(false)
+    endGuestMode()
   })
 })

@@ -40,6 +40,14 @@ export const messages: Record<string, string> = {
   HEADER_RIGHT_PANEL_CLOSE: "右の枠を閉じる",
   HEADER_RIGHT_PANEL_OPEN: "右の枠を開く",
 
+  // お試しモード（登録せずに試す。src/guest）
+  GUEST_START: "登録せずに試す",
+  GUEST_START_HINT: "見本の漫画やストーリーを、ログインせずに触れます。",
+  GUEST_BANNER: "お試し中です。閉じると消えます。登録すると保存できます。",
+  GUEST_REGISTER: "登録する",
+  GUEST_END: "お試しを終える",
+  GUEST_UNAVAILABLE: "お試し中は使えません。登録すると使えます。",
+
   // 左のメニュー（全画面の左）
   MENU_LABEL: "メインメニュー",
   MENU_HOME: "ホーム",
