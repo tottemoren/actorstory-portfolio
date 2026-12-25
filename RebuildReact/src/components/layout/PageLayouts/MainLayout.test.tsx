@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import MainLayout from './MainLayout'
 import { RIGHT_PANEL_ID } from '../RightMenu/rightPanelConfig'
+import { endGuestMode, startGuestMode } from '../../../guest/guestMode'
 
 // 広告の枠はタイマーで画像を切り替えるので、ここでは中身の無い枠に置き換える
 vi.mock('../RightMenu/Advertisement', async () => {
@@ -161,5 +162,23 @@ describe('MainLayout のスクロールのしかた', () => {
     expect(below).not.toBeNull()
     expect(below!.closest('.container')).toBeNull()
     expect(screen.getByText('本文').closest('.page-first-screen')).not.toBeNull()
+  })
+})
+
+describe('MainLayout のお試しの知らせ', () => {
+  afterEach(() => {
+    endGuestMode()
+    localStorage.clear()
+  })
+
+  test('お試し中だけ、一番上に知らせと「登録する」を出す', () => {
+    const { unmount } = renderLayout()
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    unmount()
+
+    startGuestMode()
+    renderLayout()
+    expect(screen.getByRole('note')).toHaveTextContent('お試し中です。閉じると消えます。登録すると保存できます。')
+    expect(screen.getByRole('button', { name: '登録する' })).toBeInTheDocument()
   })
 })

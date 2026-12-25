@@ -39,6 +39,7 @@
 | `README.md` | `src` の入口の案内（フォルダ構成と、どこに何を置くか）。詳しくはこの地図へ案内する | |
 | `api/` | サーバーの API を、**種類ごとの関数**にまとめる（[3章](#3-api--サーバーとの通信)） | |
 | `components/` | **2つ以上の画面で使う部品**（[4章](#4-components--共通の部品)） | |
+| `guest/` | **お試しモード**（ログイン画面の「登録せずに試す」）。お試し中は、`api/` の呼び出し先をサーバーからブラウザの中のお試し用データに差し替える（[3章](#3-api--サーバーとの通信)の後ろ） | `api/http.ts`・`ProtectedRoute`・`Header`・`MainLayout`・`LoginPage` |
 | `hooks/` | 画面をまたいで使う hook | |
 | `pages/` | **画面ごとのフォルダ**（[5章](#5-pages--画面)） | |
 | `styles/` | 全体の色・共通の見た目 | |
@@ -54,6 +55,7 @@
 | `e2e/smoke.spec.ts` | ログイン画面が出るか、登録してログインすると漫画一覧が出るか、の小さな確かめ | `e2e/header-height.spec.ts` | ヘッダーの高さと、ロゴ・ログアウトの上下の位置が、ホーム・漫画一覧・素材・アイデア帳・ストーリー・漫画作成で同じか（CSS の効き方は jsdom では測れないので、ブラウザで測る） | `e2e/support/account.ts` |
 | `e2e/support/account.ts` |
 | `e2e/first-flow.spec.ts` | **最初の1本の流れ**（ストーリー → 漫画を作る → 素材フォルダと画像 → 素材をコマ枠へ → 吹き出し → 見開きを足す → 保存 → 見開き PNG の書き出し）。手で確かめる手順は [06-test](../../06-test/README.md) の同じ名前の章 | `e2e/support/account.ts` |
+| `e2e/guest-mode.spec.ts` | **お試しモード**（登録せずに試す → 見本の漫画に素材を置く → 保存 → 見開き PNG の書き出し）。サーバーを呼ばないので、招待コードもバックエンドも要らない（サーバーへ1回も送っていないことも確かめる） | |
 | `e2e/support/account.ts` | 登録してログインするまでの共通の手順（毎回違う利用者名と、その場で作るパスワード） | `e2e/` のテスト |
 | `playwright.config.ts` | E2E テストの設定（テストの置き場所、相手の住所 `E2E_BASE_URL`、Chromium だけ） | `e2e/` |
 
@@ -75,6 +77,18 @@
 
 中では `utils/api.ts` の `apiFetch`（合言葉を付けて送る共通の入口）を使う。古い形の画面は、`apiFetch` を直接呼んでいる。
 
+### お試しモード（`guest/`）
+
+ログイン画面の「登録せずに試す」で始まる。お試し中は `http.ts` が、`apiFetch` の代わりに `guest/guestServer.ts` の `guestFetch` を呼ぶ。画面ごとには分けず、**この1か所で差し替える**ので、`api/` の関数を使う画面はすべて、そのまま動く。たとえ：お店（サーバー）に電話する代わりに、手元の練習用の帳面（メモリ）に書く。帳面はページを閉じると捨てる。
+
+| ファイル | 役目 | つながり |
+|---|---|---|
+| `guest/guestMode.ts` | お試しの**印**（タブの間だけ sessionStorage に覚える）、始める・終える、お試しの利用者（id 0。漫画作成画面の書きかけの退避を働かせない） | `http.ts`・`ProtectedRoute`・`useLoginUser`・`Header`・`MainLayout`・`LoginPage` |
+| `guest/guestServer.ts` | **ブラウザの中のサーバー**。サーバーと同じ住所・同じ形の返事を、メモリの中のデータで返す（[05-api](../../05-api/README.md)）。画像のアップロードはブラウザの中（object URL）に置く。受け持っていない住所（プロフィール画像の変更など）は `GUEST_UNAVAILABLE` で断る。データはメモリにだけあるので、再読み込みすると最初の見本に戻る | `guestSeed.ts`・`utils/genreNames.ts` |
+| `guest/guestSeed.ts` | 最初に入っている見本：新しく登録した人に入れる見本（アイデア帳3・ストーリー1・白紙ボード1）と同じ物に、素材フォルダ「学校の2人」と素材5枚、それを置いた漫画1本を足した物。素材の絵は `public/guest/` の PNG（お試し用にプログラムで描いた絵） | `public/guest/` |
+
+お試し中でもサーバーを直接呼ぶ所（`apiFetch` を直接使うヘッダーのプロフィール画像の変更）は、お試し中は押せなくしている。
+
 ---
 
 ## 4. `components/` — 共通の部品
@@ -85,9 +99,10 @@
 | `MoreMenu/` | 「…」（その他）のボタンと、押すと開く小さなメニュー。削除のような取り消せない操作を普段は見せず、押し間違えで確認まで進まないようにする | 漫画一覧（漫画の削除）、漫画作成（見開きの削除） |
 | `GenreInput/` | ジャンルの入力（3つまで）。Enter で札にし、入力中にサーバーの候補を出す | ストーリー |
 | `Notice/` | 画面の中に出す**メッセージ**。`alert()` の代わり（P6）。エラーは読み上げソフトがすぐ読む | 漫画一覧・漫画作成 |
-| `auth/ProtectedRoute.tsx` | ログインしていなければ、ログイン画面へ戻す**門番** | `App.tsx` |
+| `auth/ProtectedRoute.tsx` | ログインしていなければ、ログイン画面へ戻す**門番**。お試し中（`guest/`）は通す | `App.tsx` |
+| `layout/GuestBanner/` | お試し中に、全画面の一番上に出す知らせ（「お試し中です。閉じると消えます…」と「登録する」） | `MainLayout` |
 | `layout/PageLayouts/MainLayout.tsx` | ログイン後の画面の**枠**（ヘッダー・左のメニュー・右の広告・中央）。広告が要らない画面は消せる（`showAdvertisement`）。`scrollWholePage` を付けた画面は、真ん中の列の中ではなく、ヘッダー・左のメニューごと画面全体がスクロールする。一番上の画面（ヘッダー・左のメニュー・本文）は見えている高さいっぱいで、その下に `belowContent` を左のメニューの列も含めた横幅いっぱいで出す（漫画作成画面だけ）。左のメニューと右の枠の開け閉めの状態を持ち、ヘッダーのボタンと左のメニュー・右の枠に渡す（右の枠の無い画面には、右の枠のボタンを渡さない） | ログイン後のすべての画面 |
-| `layout/Header/` | 上の帯：左のメニューの開け閉めのボタン（ロゴの左）、検索、プロフィール画像の変更、ログアウト、右の枠の開け閉めのボタン（右端。右の枠のある画面だけ）。高さは全画面で同じ（`styles/theme.css` の `--header-height`） | `MainLayout` |
+| `layout/Header/` | 上の帯：左のメニューの開け閉めのボタン（ロゴの左）、検索、プロフィール画像の変更、ログアウト（お試し中は「お試しを終える」で、プロフィール画像は変えられない）、右の枠の開け閉めのボタン（右端。右の枠のある画面だけ）。高さは全画面で同じ（`styles/theme.css` の `--header-height`） | `MainLayout` |
 | `layout/AppLogo/AppLogo.tsx` | アプリのロゴ（印とアプリの名前の文字）。ヘッダーと、ログイン・登録画面で同じ物を出す（大きさは `size`） | `Header`・`LoginPage`・`RegisterPage` |
 | `layout/LeftMenu/LeftMenu.tsx` | 左のメニュー（ホーム・漫画創作・イラスト・白紙ボード・ストーリー創作・アイデア帳）。文字は種類ごとの色（`styles/theme.css` の `--color-kind-*`）。閉じたときの細い形（アイコンだけ。`variant="rail"`）も描ける | `MainLayout` |
 | `layout/LeftMenu/leftMenuConfig.ts` | 左のメニューの決まりごと：ヘッダーの開け閉めのボタンが指す、左のメニューの id | `Header`・`LeftMenu` |
@@ -283,7 +298,7 @@ CreateMangaPage.tsx（画面：部品を並べ、つなぐだけ）
 | `searchHighlight.ts` | ヘッダーの検索で、画面の中の一致した文字を光らせる |
 | `isComposing.ts` | 日本語入力などで、変換の途中のキー操作かを見分ける（変換を確定する Enter・変換をやめる Escape で、欄の確定や画面の操作が動かないように。Safari の `keyCode` 229 も見る）。Enter・Escape を見る入力欄で使う |
 
-`hooks/useLoginUser.ts` は、端末に覚えたログイン中の利用者の情報を読む。`hooks/useRememberedOpen.ts` は、左のメニュー・右の枠を開いているかを、それぞれの名前（`leftMenuOpen`・`rightPanelOpen`）で端末（localStorage）に覚える（読めないときは開いた状態）。
+`hooks/useLoginUser.ts` は、端末に覚えたログイン中の利用者の情報を読む（お試し中は、お試しの利用者）。`hooks/useRememberedOpen.ts` は、左のメニュー・右の枠を開いているかを、それぞれの名前（`leftMenuOpen`・`rightPanelOpen`）で端末（localStorage）に覚える（読めないときは開いた状態）。
 
 ---
 

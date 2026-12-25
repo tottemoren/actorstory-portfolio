@@ -1,5 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 
+import { isGuestMode } from "../../guest/guestMode";
+
 
 function ProtectedRoute() {
 
@@ -8,7 +10,8 @@ function ProtectedRoute() {
             "loginUser"
         );
 
-    if (!loginUser) {
+    // お試し中（src/guest）は、ログインしていなくても通す
+    if (!loginUser && !isGuestMode()) {
 
         return (
             <Navigate to="/" />

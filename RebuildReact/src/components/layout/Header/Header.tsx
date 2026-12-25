@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
 
 import useLoginUser from "../../../hooks/useLoginUser";
+import { endGuestMode, isGuestMode } from "../../../guest/guestMode";
 import type { User } from "../../../types/User";
 import { highlightExactMatches } from "../../../utils/searchHighlight";
 import { apiFetch, clearAuthToken } from "../../../utils/api";
@@ -42,7 +43,15 @@ function Header({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  // お試し中（src/guest）は、サーバーにしか無い操作（プロフィール画像の変更）を使えなくし、ログアウトは「お試しを終える」にする
+  const isGuest = isGuestMode();
+
   const logout = () => {
+    if (isGuest) {
+      endGuestMode();
+      navigate("/");
+      return;
+    }
     localStorage.removeItem("loginUser");
     clearAuthToken();
     alert(messageFor("HEADER_LOGGED_OUT"));
@@ -207,8 +216,8 @@ function Header({
         <button
           className="icon-button profile-button"
           onClick={openProfileImagePicker}
-          disabled={isUploading}
-          title={messageFor("HEADER_PROFILE_IMAGE_CHANGE")}
+          disabled={isUploading || isGuest}
+          title={messageFor(isGuest ? "GUEST_UNAVAILABLE" : "HEADER_PROFILE_IMAGE_CHANGE")}
         >
           {user?.profileImageUrl ? (
             <img
@@ -224,7 +233,7 @@ function Header({
         </button>
 
         <button className="logout-button" onClick={logout}>
-          {messageFor("HEADER_LOGOUT")}
+          {messageFor(isGuest ? "GUEST_END" : "HEADER_LOGOUT")}
         </button>
 
         {onToggleRightPanel && (

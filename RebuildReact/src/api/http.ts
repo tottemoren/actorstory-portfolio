@@ -1,6 +1,8 @@
 // API の関数（src/api/*.ts）の共通部分（設計ルール P1）。
 // 失敗したら、サーバーが返すエラーの種類（code）を持った ApiError を投げる。画面は code を辞書で文章にする（P5）
 
+import { isGuestMode } from "../guest/guestMode";
+import { guestFetch } from "../guest/guestServer";
 import { apiFetch, itemsOf } from "../utils/api";
 
 export class ApiError extends Error {
@@ -30,7 +32,8 @@ export async function errorCodeOf(response: Response, fallback = "REQUEST_FAILED
 async function send(path: string, init?: RequestInit): Promise<Response> {
   let response: Response;
   try {
-    response = await apiFetch(path, init);
+    // お試し中は、サーバーではなくブラウザの中のお試し用データに聞く（画面ごとには分けない）
+    response = await (isGuestMode() ? guestFetch(path, init) : apiFetch(path, init));
   } catch {
     throw new ApiError("NETWORK_ERROR", 0);
   }

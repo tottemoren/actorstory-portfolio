@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom/vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import LoginPage from './LoginPage'
+import { endGuestMode, isGuestMode, startGuestMode } from '../../guest/guestMode'
 
 function renderPage() {
   render(
@@ -90,5 +91,34 @@ describe('LoginPage', () => {
     await login()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('15分ほど待ってから')
+  })
+
+  test('「登録せずに試す」で、お試しを始めてホームへ移る（サーバーは呼ばない）', async () => {
+    vi.stubGlobal('fetch', vi.fn())
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<LoginPage />} />
+          <Route path="/home" element={<p>ホーム</p>} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await userEvent.setup().click(screen.getByRole('button', { name: '登録せずに試す' }))
+
+    expect(screen.getByText('ホーム')).toBeInTheDocument()
+    expect(isGuestMode()).toBe(true)
+    expect(fetch).not.toHaveBeenCalled()
+    endGuestMode()
+  })
+
+  test('お試しの途中でログインしたら、お試しを終える', async () => {
+    startGuestMode()
+    respondWith({ id: 1, username: 'ミカ', role: 'USER', token: 'abc.def.ghi' })
+    renderPage()
+
+    await login()
+
+    expect(isGuestMode()).toBe(false)
   })
 })
